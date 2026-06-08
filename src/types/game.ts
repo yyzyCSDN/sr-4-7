@@ -117,3 +117,125 @@ export interface TreasureTemplate {
   item?: string;
   effect?: string;
 }
+
+export interface TowerTemplate {
+  id: string;
+  name: string;
+  emoji: string;
+  damage: number;
+  range: number;
+  attackSpeed: number;
+  cost: number;
+  description: string;
+  effect?: 'slow' | 'splash';
+  effectValue?: number;
+}
+
+export interface ManaPoolTemplate {
+  id: string;
+  name: string;
+  emoji: string;
+  manaRegen: number;
+  cost: number;
+  description: string;
+}
+
+export interface Tower {
+  id: string;
+  templateId: string;
+  name: string;
+  emoji: string;
+  damage: number;
+  range: number;
+  attackSpeed: number;
+  cost: number;
+  position: Position;
+  effect?: 'slow' | 'splash';
+  effectValue?: number;
+  cooldown: number;
+}
+
+export interface ManaPool {
+  id: string;
+  templateId: string;
+  name: string;
+  emoji: string;
+  manaRegen: number;
+  cost: number;
+  position: Position;
+}
+
+export interface Crystal {
+  hp: number;
+  maxHp: number;
+  position: Position;
+}
+
+export interface WaveMonster {
+  id: string;
+  name: string;
+  emoji: string;
+  hp: number;
+  maxHp: number;
+  speed: number;
+  attack: number;
+  pathIndex: number;
+  pathProgress: number;
+  alive: boolean;
+  goldReward: number;
+  slowTimer: number;
+}
+
+export interface Wave {
+  number: number;
+  monsters: WaveMonster[];
+  spawnInterval: number;
+  spawned: number;
+  spawnTimer: number;
+}
+
+export interface TowerDefenseLevel {
+  id: string;
+  name: string;
+  width: number;
+  height: number;
+  grid: Cell[][];
+  path: Position[];
+  crystalPos: Position;
+  spawnPos: Position;
+}
+
+export interface TowerDefenseState {
+  level: TowerDefenseLevel;
+  crystal: Crystal;
+  towers: Tower[];
+  manaPools: ManaPool[];
+  waves: Wave[];
+  currentWave: number;
+  mana: number;
+  maxMana: number;
+  manaRegen: number;
+  gold: number;
+  isRunning: boolean;
+  isFinished: boolean;
+  isPreparing: boolean;
+  logs: BattleLog[];
+  stats: {
+    monstersKilled: number;
+    totalWaves: number;
+    towersBuilt: number;
+    manaPoolsBuilt: number;
+    damageDealt: number;
+  };
+}
+
+export interface TowerDefenseResult {
+  victory: boolean;
+  crystalHp: number;
+  crystalMaxHp: number;
+  monstersKilled: number;
+  totalWaves: number;
+  towersBuilt: number;
+  manaPoolsBuilt: number;
+  damageDealt: number;
+}

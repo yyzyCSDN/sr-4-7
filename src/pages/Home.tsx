@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useCallback } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { Level, CellType } from '../types/game';
 import { MapEditor } from '../components/MapEditor';
 import { HeroStatus } from '../components/HeroStatus';
@@ -40,6 +41,7 @@ const createEmptyLevel = (): Level => {
 };
 
 export default function Home() {
+  const navigate = useNavigate();
   const [mode, setMode] = useState<'editor' | 'game'>('editor');
   const [level, setLevel] = useState<Level>(createEmptyLevel);
   const [gameState, setGameState] = useState<GameState | null>(null);
@@ -139,6 +141,13 @@ export default function Home() {
           </div>
 
           <div className="flex items-center gap-3">
+            <button
+              onClick={() => navigate('/tower-defense')}
+              className="px-4 py-2 bg-red-600 hover:bg-red-500 rounded-lg font-bold transition-colors"
+            >
+              🌊 怪潮防守
+            </button>
+
             {mode === 'editor' ? (
               <>
                 <button
